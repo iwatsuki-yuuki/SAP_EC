@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* ブランドカラー（青を主役に） */
+  --color-brand: #1f54e6;
+  --color-brand-dark: #1a43bd;
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dde7ff;
+  --color-navy: #0a1f5c;
+  --color-ink: #101a33;
+  --color-muted: #5b6478;
+  --color-line: #e6e8ef;
+  --color-paper: #f6f7fb;
+
+  /* ファミリー／キャンペーン用の温かいアクセント */
+  --color-accent: #ff6a3d;
+  --color-accent-dark: #e2521f;
+  --color-accent-soft: #fff1ea;
+
+  /* 保証・プレミアム会員 */
+  --color-gold: #c98a1f;
+  --color-gold-soft: #fbf2db;
+
+  /* 在庫・省エネ */
+  --color-eco: #168f5e;
+  --color-eco-soft: #e4f5ec;
+
+  --font-display: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, sans-serif;
+  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+  --font-num: "Outfit", "Noto Sans JP", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(16, 26, 51, 0.04), 0 8px 24px -12px rgba(16, 26, 51, 0.18);
+  --shadow-lift: 0 18px 48px -20px rgba(31, 84, 230, 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* 数字・価格を引き締めるユーティリティ */
+  .font-num {
+    font-family: var(--font-num);
+    font-feature-settings: "tnum" 1;
+  }
+  /* ヒーロー等の柔らかいブランドメッシュ背景 */
+  .bg-brand-mesh {
+    background-color: var(--color-navy);
+    background-image:
+      radial-gradient( at 12% 18%, rgba(63, 110, 255, 0.55) 0px, transparent 55%),
+      radial-gradient(at 88% 8%, rgba(255, 106, 61, 0.35) 0px, transparent 45%),
+      radial-gradient(at 78% 92%, rgba(31, 84, 230, 0.6) 0px, transparent 50%);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* 微細なドットテクスチャ */
+  .bg-dots {
+    background-image: radial-gradient(rgba(10, 31, 92, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* 読み込み時のせり上がりフェード（ヒーローのスタッガー演出用） */
+  .animate-rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
